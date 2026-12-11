@@ -1,21 +1,21 @@
 import { AppDataSource } from "../config/data-source.js";
-import { Boleto } from "../entity/Boleto.js";
+import { Equipaje } from "../entity/Equipaje.js";
 
-export class BoletoRepository {
-    private repository = AppDataSource.getRepository(Boleto);
+export class EquipajeRepository {
+    private repository = AppDataSource.getRepository(Equipaje);
 
-    async create(datos: Partial<Boleto>) {
+    async create(datos: Partial<Equipaje>) {
         return await this.repository.save(datos);
     }
 
     async findById(id: number) {
-        return await this.repository.findOneBy({ id_boleto: id });
+        return await this.repository.findOneBy({ id_equipaje: id });
     }
 
-    async update(id: number, datos: Partial<Boleto>) {
+    async update(id: number, datos: Partial<Equipaje>) {
         await this.repository.update(id, datos);
         return await this.findById(id);
     }
 }
 
-export const boletoRepository = new BoletoRepository();
+export const equipajeRepository = new EquipajeRepository();

@@ -1,20 +1,24 @@
 import { Router } from "express";
 import {
-    createEnvio,
-    updateCosto,
-    addPaqueteAlmacen,
-    createRastreo,
-    getEnvios,
-    getEnviosCliente
+    createCorrida,
+    cancelarCorrida,
+    asignarConductor,
+    asignarAnden,
+    createBoleto,
+    cambiarAsiento,
+    createEquipaje,
+    updateEstadoEquipaje
 } from "../controllers/endpoints.controller.js";
 
 const router = Router();
 
-router.post("/envios", createEnvio);
-router.put("/envios/:id/costo", updateCosto);
-router.post("/almacenes/:id/paquetes", addPaqueteAlmacen);
-router.post("/envios/:id/rastreo", createRastreo);
-router.get("/envios", getEnvios);
-router.get("/clientes/:id/envios", getEnviosCliente);
+router.post("/corridas", createCorrida);
+router.patch("/corridas/:id/cancelar", cancelarCorrida);
+router.post("/corridas/:id/asignar-conductor", asignarConductor);
+router.post("/corridas/:id/asignar-anden", asignarAnden);
+router.post("/boletos", createBoleto);
+router.patch("/boletos/:id/cambiar-asiento", cambiarAsiento);
+router.post("/boletos/:id/equipaje", createEquipaje);
+router.patch("/equipaje/:id/estado", updateEstadoEquipaje);
 
 export default router;
