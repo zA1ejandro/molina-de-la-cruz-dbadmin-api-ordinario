@@ -1,24 +1,33 @@
 import "reflect-metadata";
 import { DataSource } from "typeorm";
-import { Cliente } from "../entity/Cliente.js";
-import { Direccion } from "../entity/Direccion.js";
-import { Envio } from "../entity/Envio.js";
-import { Paquete } from "../entity/Paquete.js";
-import { Almacen } from "../entity/Almacen.js";
-import { Historial } from "../entity/Historial.js";
-import { Auditoria } from "../entity/Auditoria.js";    
-
+import { Terminal } from "../entity/Terminal.js";
+import { Ruta } from "../entity/Ruta.js";
+import { ParadaIntermedia } from "../entity/ParadaIntermedia.js";
+import { Corrida } from "../entity/Corrida.js";
+import { Autobus } from "../entity/Autobus.js";
+import { Conductor } from "../entity/Conductor.js";
+import { Anden } from "../entity/Anden.js";
+import { Boleto } from "../entity/Boleto.js";
+import { Equipaje } from "../entity/Equipaje.js";
+import { AsignacionAutobus } from "../entity/AsignacionAutobus.js";
+import { AsignacionConductor } from "../entity/AsignacionConductor.js";
+import { AsignacionAnden } from "../entity/AsignacionAnden.js";
+import { HistorialEquipaje } from "../entity/HistorialEquipaje.js";
 
 export const AppDataSource = new DataSource({
     type: "mysql",
     host: "localhost",
-    port: 3308,
+    port: 3307,
     username: "root",
     password: "secret",
-    database: "logiExpress_db",
-    synchronize: false, 
+    database: "rutamaya_db",
+    synchronize: false,
     logging: true,
-    entities: [Cliente, Direccion, Envio, Paquete, Almacen, Historial, Auditoria],
+    entities: [
+        Terminal, Ruta, ParadaIntermedia, Corrida, Autobus, Conductor, Anden,
+        Boleto, Equipaje, AsignacionAutobus, AsignacionConductor, AsignacionAnden,
+        HistorialEquipaje
+    ],
     subscribers: [],
     migrations: [],
 });
